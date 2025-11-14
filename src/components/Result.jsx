@@ -1,10 +1,8 @@
-import { formatter } from "../util/investment.js";
+import { calculateInvestmentResults, formatter } from "../util/investment";
 
-export default function Result({
-  resultData,
-  initialInvestment,
-  annualInvestment,
-}) {
+export default function Result({ userInput }) {
+  const resultData = calculateInvestmentResults(userInput);
+
   return (
     <table id="result">
       <thead>
@@ -18,18 +16,21 @@ export default function Result({
       </thead>
       <tbody>
         {resultData.map((row) => (
-          <tr>
+          <tr key={row.year}>
             <td>{row.year}</td>
             <td>
               {formatter.format(
-                initialInvestment + annualInvestment + row.interest
+                userInput.initialInvestment +
+                  userInput.annualInvestment +
+                  row.interest
               )}
             </td>
             <td>{formatter.format(row.interest)}</td>
             <td>{formatter.format(row.year * row.interest)}</td>
             <td>
               {formatter.format(
-                initialInvestment + annualInvestment * row.year
+                userInput.initialInvestment +
+                  userInput.annualInvestment * row.year
               )}
             </td>
           </tr>

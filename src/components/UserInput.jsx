@@ -1,13 +1,8 @@
-export default function UserInput({
-  initialInvestment,
-  annualInvestment,
-  expectedReturn,
-  duration,
-  onInitialInvestmentChange,
-  onAnnualInvestmentChange,
-  onExpectedReturnChange,
-  onDurationChange,
-}) {
+export default function UserInput({ userInput, handleInputChange }) {
+  function onInputChange(event, name) {
+    handleInputChange(name, +event.target.value);
+  }
+
   return (
     <section id="user-input">
       <div className="input-group">
@@ -15,8 +10,9 @@ export default function UserInput({
           <label>Initial investment</label>
           <input
             type="number"
-            value={initialInvestment}
-            onChange={(e) => onInitialInvestmentChange(+e.target.value)}
+            min="0"
+            value={userInput.initialInvestment}
+            onChange={() => onInputChange(event, "initialInvestment")}
           />
         </p>
 
@@ -24,8 +20,9 @@ export default function UserInput({
           <label>Annual investment</label>
           <input
             type="number"
-            value={annualInvestment}
-            onChange={(e) => onAnnualInvestmentChange(+e.target.value)}
+            min="0"
+            value={userInput.annualInvestment}
+            onChange={() => onInputChange(event, "annualInvestment")}
           />
         </p>
       </div>
@@ -35,8 +32,9 @@ export default function UserInput({
           <label>Expected return</label>
           <input
             type="number"
-            value={expectedReturn}
-            onChange={(e) => onExpectedReturnChange(+e.target.value)}
+            min="0"
+            value={userInput.expectedReturn}
+            onChange={() => onInputChange(event, "expectedReturn")}
           />
         </p>
 
@@ -44,8 +42,8 @@ export default function UserInput({
           <label>Duration</label>
           <input
             type="number"
-            value={duration}
-            onChange={(e) => onDurationChange(+e.target.value)}
+            value={userInput.duration}
+            onChange={() => onInputChange(event, "duration")}
           />
         </p>
       </div>
