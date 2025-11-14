@@ -26,11 +26,19 @@ export default function Result({ userInput }) {
               )}
             </td>
             <td>{formatter.format(row.interest)}</td>
-            <td>{formatter.format(row.year * row.interest)}</td>
             <td>
               {formatter.format(
-                userInput.initialInvestment +
-                  userInput.annualInvestment * row.year
+                row.valueEndOfYear -
+                  row.year * row.annualInvestment -
+                  userInput.initialInvestment
+              )}
+            </td>
+            <td>
+              {formatter.format(
+                row.valueEndOfYear -
+                  (row.valueEndOfYear -
+                    row.year * row.annualInvestment -
+                    userInput.initialInvestment)
               )}
             </td>
           </tr>
